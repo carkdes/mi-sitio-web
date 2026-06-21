@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tricaps App - Interfaces</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-dark: #0d2e1a;
+    --green-mid: #1a4a28;
+    --green-card: #1e3d2a;
+    --green-bright: #4cff7e;
+    --green-accent: #2ecc71;
+    --green-muted: #2a5c3a;
+    --green-glass: rgba(30, 61, 42, 0.7);
+    --text-primary: #f0fff4;
+    --text-secondary: rgba(240,255,244,0.65);
+    --text-muted: rgba(240,255,244,0.4);
+    --border: rgba(76,255,126,0.15);
+    --card-bg: rgba(26,74,40,0.6);
+  }
+
+  body {
+    background: #0a1f12;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  h1.page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    color: var(--green-bright);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .page-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 48px;
+    font-size: 0.95rem;
+  }
+
+  /* CAROUSEL WRAPPER */
+  .carousel-container {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .nav-arrows {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+  .nav-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--green-bright);
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover { background: var(--green-muted); }
+  .screen-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+  }
+  .screen-label span { color: var(--green-bright); font-weight: 700; }
+
+  /* PHONE FRAME */
+  .phone-frame {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    background: var(--green-dark);
+    border-radius: 40px;
+    border: 2px solid rgba(76,255,126,0.2);
+    box-shadow: 0 0 60px rgba(76,255,126,0.08), 0 32px 80px rgba(0,0,0,0.6);
+    overflow: hidden;
+    position: relative;
+    min-height: 720px;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .status-bar .time { font-size: 0.85rem; color: var(--text-primary); }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+
+  /* SCREEN */
+  .screen { display: none; padding: 0 20px 24px; }
+  .screen.active { display: block; }
+
+  /* DOTS */
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot.active { background: var(--green-bright); width: 18px; border-radius: 4px; }
+
+  /* ======= SHARED COMPONENTS ======= */
+
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0 16px;
+  }
+  .logo-tag {
+    background: var(--green-bright);
+    color: var(--green-dark);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2ecc71, #1a5c34);
+    border: 2px solid var(--green-bright);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+    color: var(--green-dark);
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 12px;
+    backdrop-filter: blur(12px);
+  }
+  .card-sm {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .card-sm:hover { border-color: var(--green-accent); }
+
+  .card-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .icon-green { background: rgba(76,255,126,0.12); }
+  .icon-teal { background: rgba(46,204,113,0.12); }
+  .icon-blue { background: rgba(100,180,255,0.12); }
+  .icon-orange { background: rgba(255,180,80,0.12); }
+  .icon-purple { background: rgba(160,100,255,0.12); }
+  .icon-pink { background: rgba(255,100,160,0.12); }
+  .icon-yellow { background: rgba(255,220,60,0.12); }
+
+  .card-sm .info { flex: 1; }
+  .card-sm .info .name { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+  .card-sm .info .desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .card-sm .arrow { color: var(--green-bright); font-size: 0.9rem; }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--green-bright);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+    margin-top: 8px;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+
+  .btn-outline {
+    width: 100%;
+    background: transparent;
+    color: var(--green-bright);
+    border: 1px solid var(--green-bright);
+    border-radius: 16px;
+    padding: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(76,255,126,0.08); }
+
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    outline: none;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { border-color: var(--green-bright); }
+  .input-field::placeholder { color: var(--text-muted); }
+
+  .input-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .back-btn span { color: var(--green-bright); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(76,255,126,0.12);
+    color: var(--green-bright);
+    border: 1px solid rgba(76,255,126,0.2);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+
+  .star-deco {
+    color: var(--green-bright);
+    font-size: 1rem;
+    display: inline-block;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 0 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--green-bright); }
+  .nav-item .nav-icon { font-size: 1.1rem; }
+
+  /* ======= SCREEN 1 - HOME ======= */
+  .greeting-block {
+    margin-bottom: 20px;
+  }
+  .greeting-block .hello {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .greeting-block .username {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+  .greeting-block .tagline {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .hero-card {
+    background: linear-gradient(135deg, #1a5c34 0%, #0d2e1a 100%);
+    border: 1px solid rgba(76,255,126,0.2);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(76,255,126,0.07);
+  }
+  .hero-card .metric { font-size: 0.78rem; color: var(--text-muted); }
+  .hero-card .value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--green-bright);
+  }
+  .hero-card .unit { font-size: 0.85rem; color: var(--text-secondary); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mini-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .mini-card:hover { border-color: var(--green-accent); }
+  .mini-card .mc-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .mini-card .mc-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+
+  /* ======= SCREEN 2 - CALC ======= */
+  .calc-hero {
+    background: linear-gradient(135deg, #1e5c35 0%, #0d2415 100%);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid rgba(76,255,126,0.15);
+  }
+  .calc-hero .ch-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--green-bright);
+    margin-bottom: 4px;
+  }
+  .calc-hero .ch-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+  .select-field {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    outline: none;
+    margin-bottom: 12px;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  /* ======= SCREEN 3 - RESULT ======= */
+  .result-bubble {
+    background: linear-gradient(135deg, rgba(76,255,126,0.15), rgba(46,204,113,0.08));
+    border: 1px solid rgba(76,255,126,0.3);
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .result-bubble .rb-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+  .result-bubble .rb-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--green-bright);
+    line-height: 1;
+  }
+  .result-bubble .rb-unit { font-size: 1rem; color: var(--text-secondary); margin-top: 4px; }
+
+  /* ======= SCREEN 4 - INFORME ======= */
+  .report-header {
+    background: linear-gradient(135deg, #1a5c34, #0d2e1a);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(76,255,126,0.2);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .report-header .rh-icon {
+    width: 50px; height: 50px;
+    border-radius: 15px;
+    background: rgba(76,255,126,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .report-header .rh-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .report-header .rh-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(76,255,126,0.08);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .ir-label { font-size: 0.78rem; color: var(--text-muted); }
+  .info-row .ir-value { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+  .info-row .ir-value.highlight { color: var(--green-bright); }
+
+  .weather-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .weather-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .weather-card .wc-icon { font-size: 1.3rem; margin-bottom: 4px; }
+  .weather-card .wc-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green-bright);
+  }
+  .weather-card .wc-label { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* ======= SCREEN 5 - THANKS ======= */
+  .thanks-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 32px 0 24px;
+  }
+  .thanks-icon {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(76,255,126,0.2), rgba(46,204,113,0.1));
+    border: 2px solid rgba(76,255,126,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    box-shadow: 0 0 40px rgba(76,255,126,0.15);
+  }
+  .thanks-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .thanks-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    max-width: 260px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  /* ======= SCREEN 6 - MENU ======= */
+  .sidebar-overlay {
+    display: flex;
+    gap: 0;
+    height: 100%;
+    min-height: 680px;
+    position: relative;
+  }
+  .sidebar {
+    width: 220px;
+    background: linear-gradient(180deg, #0d2e1a 0%, #091a10 100%);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+    flex-shrink: 0;
+    height: 100%;
+    position: absolute;
+    left: -20px;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    border-radius: 0 24px 24px 0;
+  }
+  .sidebar-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--green-bright);
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+  .sidebar-tagline {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    padding-left: 4px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .sidebar-item:hover, .sidebar-item.active {
+    background: rgba(76,255,126,0.1);
+    color: var(--text-primary);
+  }
+  .sidebar-item.active { border-left: 3px solid var(--green-bright); }
+  .sidebar-item .si-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+  .main-dimmed {
+    flex: 1;
+    padding: 0 0 0 210px;
+    opacity: 0.4;
+    pointer-events: none;
+    padding-top: 10px;
+  }
+
+  /* ======= SCREEN 7 - USER ======= */
+  .user-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px 0 20px;
+  }
+  .user-avatar-lg {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2ecc71, #1a5c34);
+    border: 3px solid var(--green-bright);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+    box-shadow: 0 0 30px rgba(76,255,126,0.2);
+  }
+  .user-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .user-since {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+  .stat-item { text-align: center; }
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--green-bright);
+  }
+  .stat-label { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+  .orders-section {
+    margin-bottom: 12px;
+  }
+  .orders-header {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .orders-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .order-status {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .order-status .os-icon { font-size: 1.1rem; margin-bottom: 4px; }
+  .order-status .os-label { font-size: 0.65rem; color: var(--text-muted); line-height: 1.3; }
+
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .section-header-row .shr-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ======= INTERACTIVITY: toast, hamburger, clickables ======= */
+  .menu-btn {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--green-bright);
+    transition: border-color 0.2s;
+  }
+  .menu-btn:hover { border-color: var(--green-accent); }
+
+  .clickable { cursor: pointer; }
+
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(15,40,24,0.97);
+    border: 1px solid rgba(76,255,126,0.35);
+    color: var(--text-primary);
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    max-width: 86%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast .toast-icon { color: var(--green-bright); font-size: 1rem; }
+
+  .sidebar-item, .mini-card, .card-sm, .nav-item, .order-status, .dot, .avatar, .menu-btn, .back-btn {
+    cursor: pointer;
+  }
+  .sidebar-item:active, .mini-card:active, .card-sm:active, .order-status:active {
+    transform: scale(0.97);
+  }
+  .btn-primary:active, .btn-outline:active { transform: scale(0.98); }
+
+  /* ======= MODAL ======= */
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,15,9,0.78);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1000;
+    border-radius: 38px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    background: linear-gradient(180deg, #163d24 0%, #0d2e1a 100%);
+    border: 1px solid rgba(76,255,126,0.25);
+    border-bottom: none;
+    border-radius: 26px 26px 0 0;
+    padding: 22px 22px 26px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-handle {
+    width: 36px; height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 0 auto 16px;
+  }
+  .modal-icon-lg {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: rgba(76,255,126,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .modal-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .modal-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(76,255,126,0.08);
+  }
+  .modal-row:last-of-type { border-bottom: none; }
+  .modal-row .mr-icon { font-size: 1.1rem; width: 24px; }
+  .modal-row .mr-label { font-size: 0.7rem; color: var(--text-muted); }
+  .modal-row .mr-value { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 16px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .code-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(76,255,126,0.1);
+    border: 1px dashed var(--green-bright);
+    color: var(--green-bright);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    margin: 8px 0 4px;
+  }
+
+  /* ======= EMPTY STATE ======= */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px 30px;
+  }
+  .empty-icon {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: rgba(76,255,126,0.08);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 18px;
+  }
+  .empty-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .empty-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    max-width: 240px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+
+  /* ======= NEWS CARD ======= */
+  .news-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .news-card:hover { border-color: var(--green-accent); }
+  .news-card .nc-tag {
+    display: inline-block;
+    background: rgba(76,255,126,0.12);
+    color: var(--green-bright);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin: 14px 0 8px 14px;
+  }
+  .news-card .nc-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 0 14px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .news-card .nc-excerpt {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    padding: 0 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .news-card .nc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-top: 1px solid rgba(76,255,126,0.08);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  /* ======= CART ======= */
+  .cart-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .cart-item .ci-thumb {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1a5c34, #0d2e1a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(76,255,126,0.2);
+  }
+  .cart-item .ci-info { flex: 1; }
+  .cart-item .ci-name { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
+  .cart-item .ci-desc { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+  .cart-item .ci-price { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--green-bright); margin-top: 6px; }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .summary-row.total {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+    padding-top: 12px;
+  }
+  .summary-row.total .sr-value { color: var(--green-bright); }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">✦ Tricaps App</h1>
+<p class="page-subtitle">Interfaz para agricultores trigueros · 7 pantallas</p>
+
+<div class="carousel-container">
+  <div class="nav-arrows">
+    <button class="nav-btn" onclick="changeScreen(-1)">←</button>
+    <div class="screen-label" id="screenLabel"><span>1</span> / 7 — Inicio</div>
+    <button class="nav-btn" onclick="changeScreen(1)">→</button>
+  </div>
+
+  <div class="phone-frame">
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="status-icons">
+        <span>●●●</span>
+        <span>WiFi</span>
+        <span>🔋</span>
+      </div>
+    </div>
+
+    <!-- ======================== SCREEN 1: HOME ======================== -->
+    <div class="screen active" id="screen-1">
+      <div class="top-header">
+        <div class="menu-btn" onclick="goToScreen(6)">☰</div>
+        <div class="logo-tag">TRICAPS</div>
+        <div class="avatar" onclick="goToScreen(7)">JM</div>
+      </div>
+
+      <div class="greeting-block">
+        <div class="hello">Buenos días,</div>
+        <div class="username">Juan Martínez 👋</div>
+        <div class="tagline">Tu campaña 2025 está en marcha</div>
+      </div>
+
+      <div class="hero-card clickable" onclick="goToScreen(7)">
+        <div class="metric">Último pedido</div>
+        <div class="value">240 <span class="unit" style="font-size:1rem">kg</span></div>
+        <div class="unit">Tricaps · Temporada Verano</div>
+        <br>
+        <span class="badge">✓ Enviado</span>
+      </div>
+
+      <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Accesos rápidos</div>
+
+      <div class="grid-2">
+        <div class="mini-card" onclick="goToScreen(8)">
+          <div class="mc-icon">🛒</div>
+          <div class="mc-label">Compras anteriores</div>
+        </div>
+        <div class="mini-card" onclick="goToScreen(9)">
+          <div class="mc-icon">🧺</div>
+          <div class="mc-label">Carrito</div>
+        </div>
+        <div class="mini-card" onclick="goToScreen(2)">
+          <div class="mc-icon">📐</div>
+          <div class="mc-label">Calcular predio</div>
+        </div>
+        <div class="mini-card" onclick="goToScreen(10)">
+          <div class="mc-icon">📰</div>
+          <div class="mc-label">Novedades</div>
+        </div>
+      </div>
+
+      <div class="card-sm" onclick="openSupportModal()">
+        <div class="card-icon icon-blue">🎧</div>
+        <div class="info">
+          <div class="name">Servicio al cliente</div>
+          <div class="desc">Soporte disponible 8h-18h</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card-sm" onclick="showToast(1,'🌐','Idioma actual: Español (ES)')">
+        <div class="card-icon icon-yellow">🌐</div>
+        <div class="info">
+          <div class="name">Idioma</div>
+          <div class="desc">Español (ES)</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item active" onclick="goToScreen(1)">
+          <div class="nav-icon">🏠</div>
+          <span>Inicio</span>
+        </div>
+        <div class="nav-item" onclick="goToScreen(2)">
+          <div class="nav-icon">📐</div>
+          <span>Calcular</span>
+        </div>
+        <div class="nav-item" onclick="goToScreen(4)">
+          <div class="nav-icon">📋</div>
+          <span>Informes</span>
+        </div>
+        <div class="nav-item" onclick="goToScreen(7)">
+          <div class="nav-icon">👤</div>
+          <span>Usuario</span>
+        </div>
+      </div>
+      <div class="toast" id="toast-1"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 2: CALCULAR COMPRA ======================== -->
+    <div class="screen" id="screen-2">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(1)"><span>←</span> Volver</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="section-title">Calcular compra</div>
+      <div class="section-subtitle">Completá los datos de tu terreno</div>
+
+      <div class="calc-hero">
+        <div class="ch-title">🌾 Estimador Tricaps</div>
+        <div class="ch-sub">Los resultados se basan en dosis estándar para trigo</div>
+      </div>
+
+      <div class="card">
+        <label class="input-label">🏡 Hectáreas de terreno</label>
+        <input class="input-field" type="number" placeholder="Ej: 120 hectáreas" value="120">
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:-6px;margin-bottom:8px;">Ingresá la superficie total en hectáreas (ha)</div>
+
+        <label class="input-label">📅 Temporada de cosecha</label>
+        <select class="select-field">
+          <option>Seleccioná una temporada</option>
+          <option selected>☀️ Verano (Dic – Feb)</option>
+          <option>🍂 Otoño (Mar – May)</option>
+          <option>❄️ Invierno (Jun – Ago)</option>
+          <option>🌸 Primavera (Sep – Nov)</option>
+        </select>
+
+        <label class="input-label">📦 Tipo de suelo</label>
+        <select class="select-field">
+          <option>Seleccioná el tipo</option>
+          <option selected>Arcillo-limoso</option>
+          <option>Franco arenoso</option>
+          <option>Arenoso</option>
+        </select>
+      </div>
+
+      <div style="background:rgba(76,255,126,0.07);border:1px solid rgba(76,255,126,0.15);border-radius:14px;padding:12px;margin-bottom:16px;">
+        <div style="font-size:0.75rem;color:var(--text-muted);">
+          💡 <strong style="color:var(--green-bright)">¿Qué es Tricaps?</strong><br>
+          Bioinoculante líquido a base de <em>Trichoderma harzianum</em> para mejorar el arraigo del trigo y reducir patógenos del suelo.
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goToScreen(3)">Calcular ›</button>
+      <div class="toast" id="toast-2"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 3: RESULTADO + DATOS ADICIONALES ======================== -->
+    <div class="screen" id="screen-3">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(2)"><span>←</span> Calcular</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="result-bubble">
+        <div class="rb-label">Tricaps necesarios para tu terreno</div>
+        <div class="rb-value">240</div>
+        <div class="rb-unit">kilogramos (kg)</div>
+        <br>
+        <span class="badge">120 ha · Verano</span>
+      </div>
+
+      <div class="section-title" style="font-size:1.1rem;">Completá tu informe</div>
+      <div class="section-subtitle">Datos para personalizar las recomendaciones</div>
+
+      <div class="card">
+        <label class="input-label">📅 Fecha de cosecha</label>
+        <input class="input-field" type="date" value="2025-02-10">
+
+        <label class="input-label">🌱 Fecha de implantación de Tricaps</label>
+        <input class="input-field" type="date" value="2025-01-27">
+
+        <label class="input-label">🗺 Región de siembra</label>
+        <select class="select-field">
+          <option>Seleccioná una región</option>
+          <option>Arica y Parinacota</option>
+          <option>Atacama</option>
+          <option>Coquimbo</option>
+          <option>Valparaíso</option>
+          <option>Metropolitana</option>
+          <option>O'Higgins</option>
+          <option selected>Maule</option>
+          <option>Ñuble</option>
+          <option>Biobío</option>
+          <option>La Araucanía</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" onclick="markFormGenerated();goToScreen(4)">Generar informe ›</button>
+    </div>
+
+    <!-- ======================== SCREEN 4: INFORME ======================== -->
+    <div class="screen" id="screen-4">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(3)"><span>←</span> Datos</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="report-header">
+        <div class="rh-icon">📋</div>
+        <div>
+          <div class="rh-title">Informe Tricaps</div>
+          <div class="rh-sub">Juan Martínez · Generado hoy</div>
+        </div>
+        <span class="badge" style="margin-left:auto">✓ Listo</span>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Dosis & Aplicación</div>
+        <div class="info-row">
+          <span class="ir-label">Tricaps necesarios</span>
+          <span class="ir-value highlight">240 kg</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Hectáreas</span>
+          <span class="ir-value">120 ha</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Temporada</span>
+          <span class="ir-value">☀️ Verano</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Fecha de implantación</span>
+          <span class="ir-value">27 Ene 2025</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Fecha de cosecha</span>
+          <span class="ir-value">10 Feb 2025</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Fin descomposición residuos</span>
+          <span class="ir-value highlight">10 Feb 2025</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Región</span>
+          <span class="ir-value">Maule, Chile</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">🌡 Condiciones esperadas · Período de descomposición</div>
+        <div class="weather-grid">
+          <div class="weather-card">
+            <div class="wc-icon">🌡</div>
+            <div class="wc-value">26–30°</div>
+            <div class="wc-label">Temperatura media</div>
+          </div>
+          <div class="weather-card">
+            <div class="wc-icon">💧</div>
+            <div class="wc-value">62%</div>
+            <div class="wc-label">Humedad del suelo</div>
+          </div>
+          <div class="weather-card">
+            <div class="wc-icon">⏱</div>
+            <div class="wc-value">~14d</div>
+            <div class="wc-label">Tiempo descomposición</div>
+          </div>
+          <div class="weather-card">
+            <div class="wc-icon">🌿</div>
+            <div class="wc-value">Media</div>
+            <div class="wc-label">Humedad regional</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goToScreen(5)">Ver resumen ›</button>
+    </div>
+
+    <!-- ======================== SCREEN 5: GRACIAS ======================== -->
+    <div class="screen" id="screen-5">
+      <div class="top-header">
+        <div class="logo-tag">TRICAPS</div>
+        <div class="avatar" onclick="goToScreen(7)">JM</div>
+      </div>
+
+      <div class="thanks-center">
+        <div class="thanks-icon">🎉</div>
+        <div class="thanks-title">¡Informe listo!</div>
+        <div class="thanks-sub">Tu informe Tricaps fue generado exitosamente. Guardalo o descargalo para consultarlo cuando quieras.</div>
+      </div>
+
+      <div class="card" style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">Informe · Juan Martínez · 2025</div>
+        <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-primary);">Tricaps Verano – 240 kg</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">120 ha · Maule · 27 Ene – 10 Feb</div>
+      </div>
+
+      <button class="btn-primary" onclick="showToast(5,'⬇','Descargando informe en PDF...')">⬇ Descargar informe (PDF)</button>
+      <button class="btn-outline" onclick="showToast(5,'💾','Informe guardado en la app')">💾 Guardar en la app</button>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-top:20px;">
+        <hr style="flex:1;border:none;border-top:1px solid var(--border)">
+        <span style="font-size:0.72rem;color:var(--text-muted)">¿Qué sigue?</span>
+        <hr style="flex:1;border:none;border-top:1px solid var(--border)">
+      </div>
+
+      <div class="card-sm" style="margin-top:12px;" onclick="addToCartAndGo()">
+        <div class="card-icon icon-green">🛒</div>
+        <div class="info">
+          <div class="name">Agregar al carrito</div>
+          <div class="desc">240 kg · Tricaps granulado</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <button class="btn-outline" style="margin-top:16px;" onclick="goToScreen(1)">Volver al inicio</button>
+      <div class="toast" id="toast-5"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 6: HOME + MENÚ LATERAL ======================== -->
+    <div class="screen" id="screen-6" style="padding:0;overflow:hidden;">
+      <div class="sidebar-overlay">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <div class="sidebar-logo">TRICAPS</div>
+            <span style="color:var(--text-muted);font-size:1.2rem;cursor:pointer;" onclick="goToScreen(1)">✕</span>
+          </div>
+          <div class="sidebar-tagline">Plataforma agrícola</div>
+
+          <div style="margin-bottom:4px;padding:6px 12px;font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Categorías</div>
+
+          <div class="sidebar-item active" onclick="goToScreen(1)">
+            <span class="si-icon">🏠</span> Inicio
+          </div>
+          <div class="sidebar-item" onclick="goToScreen(8)">
+            <span class="si-icon">🛒</span> Compras anteriores
+          </div>
+          <div class="sidebar-item" onclick="goToScreen(9)">
+            <span class="si-icon">🧺</span> Carrito
+          </div>
+          <div class="sidebar-item" onclick="goToScreen(2)">
+            <span class="si-icon">📐</span> Calcular predio
+          </div>
+          <div class="sidebar-item" onclick="goToScreen(10)">
+            <span class="si-icon">📰</span> Novedades
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">
+
+          <div class="sidebar-item" onclick="goToScreen(7)">
+            <span class="si-icon">👤</span> Usuario
+          </div>
+          <div class="sidebar-item" onclick="openSupportModal()">
+            <span class="si-icon">🎧</span> Servicio al cliente
+          </div>
+          <div class="sidebar-item" onclick="showToast(6,'🌐','Idioma actual: Español (ES)')">
+            <span class="si-icon">🌐</span> Idioma
+          </div>
+        </div>
+
+        <!-- MAIN DIMMED -->
+        <div class="main-dimmed" onclick="goToScreen(1)" style="cursor:pointer;">
+          <div style="padding: 14px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <div class="logo-tag">TRICAPS</div>
+              <div class="avatar" style="opacity:0.5">JM</div>
+            </div>
+            <div style="font-size:1.5rem;font-family:'Syne',sans-serif;font-weight:800;color:var(--text-primary);margin-bottom:16px;">Buenos días, Juan 👋</div>
+            <div class="hero-card" style="opacity:0.6">
+              <div style="font-size:0.75rem;color:var(--text-muted);">Último pedido</div>
+              <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--green-bright);">240 kg</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="toast" id="toast-6"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 7: USUARIO ======================== -->
+    <div class="screen" id="screen-7">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(1)"><span>←</span> Inicio</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="user-hero">
+        <div class="user-avatar-lg">JM</div>
+        <div class="user-name">Juan Martínez</div>
+        <div class="user-since">Miembro desde 2022 · Región del Maule</div>
+        <br>
+        <span class="badge">🌾 Agricultor Verificado</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item" onclick="showToast(7,'📦','24 pedidos realizados')">
+          <div class="stat-value">24</div>
+          <div class="stat-label">Pedidos</div>
+        </div>
+        <div class="stat-item" style="border-left:1px solid var(--border);border-right:1px solid var(--border);padding:0 24px;" onclick="goToScreen(4)">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Informes</div>
+        </div>
+        <div class="stat-item" onclick="showToast(7,'🎟','2 cupones disponibles')">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Cupones</div>
+        </div>
+      </div>
+
+      <!-- Mis pedidos -->
+      <div class="section-header-row">
+        <span class="shr-title">📦 Mis pedidos</span>
+      </div>
+      <div class="orders-grid">
+        <div class="order-status" onclick="goToScreen(11)">
+          <div class="os-icon">💳</div>
+          <div class="os-label">No pagado</div>
+        </div>
+        <div class="order-status" onclick="showToast(7,'⚙️','1 pedido en proceso')">
+          <div class="os-icon">⚙️</div>
+          <div class="os-label">Procesando</div>
+        </div>
+        <div class="order-status" onclick="goToScreen(12)">
+          <div class="os-icon">🚚</div>
+          <div class="os-label">Enviado</div>
+        </div>
+        <div class="order-status" onclick="openCommentsModal()">
+          <div class="os-icon">💬</div>
+          <div class="os-label">Comentarios</div>
+        </div>
+      </div>
+
+      <div class="card-sm" onclick="goToScreen(13)">
+        <div class="card-icon icon-green">👤</div>
+        <div class="info">
+          <div class="name">Mi perfil</div>
+          <div class="desc">Datos personales y empresa</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card-sm" onclick="openCouponsModal()">
+        <div class="card-icon icon-yellow">🎟</div>
+        <div class="info">
+          <div class="name">Mis cupones</div>
+          <div class="desc">2 cupones disponibles</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card-sm" onclick="showToast(7,'💳','Gestionando métodos de pago')">
+        <div class="card-icon icon-teal">💳</div>
+        <div class="info">
+          <div class="name">Métodos de pago</div>
+          <div class="desc">Transferencia · Tarjeta</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="card-sm" onclick="showToast(7,'🔒','Abriendo política de privacidad')">
+        <div class="card-icon icon-purple">🔒</div>
+        <div class="info">
+          <div class="name">Política de privacidad y cookies</div>
+          <div class="desc">Ver condiciones</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="goToScreen(1)">
+          <div class="nav-icon">🏠</div>
+          <span>Inicio</span>
+        </div>
+        <div class="nav-item" onclick="goToScreen(2)">
+          <div class="nav-icon">📐</div>
+          <span>Calcular</span>
+        </div>
+        <div class="nav-item" onclick="goToScreen(4)">
+          <div class="nav-icon">📋</div>
+          <span>Informes</span>
+        </div>
+        <div class="nav-item active" onclick="goToScreen(7)">
+          <div class="nav-icon">👤</div>
+          <span>Usuario</span>
+        </div>
+      </div>
+      <div class="toast" id="toast-7"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 8: COMPRAS ANTERIORES ======================== -->
+    <div class="screen" id="screen-8">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(1)"><span>←</span> Inicio</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="section-title">Compras anteriores</div>
+      <div class="section-subtitle">Historial de pedidos realizados</div>
+
+      <div class="cart-item">
+        <div class="ci-thumb">🌾</div>
+        <div class="ci-info">
+          <div class="ci-name">Tricaps Verano · 240 kg</div>
+          <div class="ci-desc">22 Jun 2026 · Región del Maule</div>
+          <div class="ci-price">$612.000 CLP</div>
+        </div>
+        <span class="badge">✓ Enviado</span>
+      </div>
+
+      <div class="cart-item">
+        <div class="ci-thumb">🌾</div>
+        <div class="ci-info">
+          <div class="ci-name">Tricaps Otoño · 180 kg</div>
+          <div class="ci-desc">14 Mar 2026 · Región del Maule</div>
+          <div class="ci-price">$459.000 CLP</div>
+        </div>
+        <span class="badge" style="background:rgba(160,100,255,0.12);color:#c9a0ff;border-color:rgba(160,100,255,0.2)">✓ Entregado</span>
+      </div>
+
+      <div class="cart-item">
+        <div class="ci-thumb">🌾</div>
+        <div class="ci-info">
+          <div class="ci-name">Tricaps Primavera · 95 kg</div>
+          <div class="ci-desc">2 Oct 2025 · Región del Maule</div>
+          <div class="ci-price">$242.250 CLP</div>
+        </div>
+        <span class="badge" style="background:rgba(160,100,255,0.12);color:#c9a0ff;border-color:rgba(160,100,255,0.2)">✓ Entregado</span>
+      </div>
+
+      <div style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:8px;">Mostrando los últimos 3 pedidos</div>
+    </div>
+
+    <!-- ======================== SCREEN 9: CARRITO ======================== -->
+    <div class="screen" id="screen-9">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(1)"><span>←</span> Inicio</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="section-title">Tu carrito</div>
+      <div class="section-subtitle" id="cartSubtitle">Revisá tu pedido antes de continuar</div>
+
+      <div id="cartEmptyState" class="empty-state">
+        <div class="empty-icon">🧺</div>
+        <div class="empty-title">Aún no has agregado compras</div>
+        <div class="empty-text">Calculá la cantidad de Tricaps que necesitás para tu predio y agregalo a tu carrito.</div>
+        <button class="btn-primary" style="margin-top:0;max-width:220px;" onclick="goToScreen(2)">Calcular predio ›</button>
+      </div>
+
+      <div id="cartFilledState" style="display:none;">
+        <div class="cart-item">
+          <div class="ci-thumb">🌾</div>
+          <div class="ci-info">
+            <div class="ci-name" id="cartItemName">Tricaps Verano · 240 kg</div>
+            <div class="ci-desc" id="cartItemDesc">120 ha · Región del Maule</div>
+            <div class="ci-price" id="cartItemPrice">$612.000 CLP</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$612.000</span>
+          </div>
+          <div class="summary-row">
+            <span>Despacho a región</span>
+            <span>$15.000</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span class="sr-value" id="cartTotal">$627.000 CLP</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="showToast(9,'✅','Pedido confirmado, ¡gracias por tu compra!')">Confirmar pedido ›</button>
+        <button class="btn-outline" onclick="emptyCart()">Vaciar carrito</button>
+      </div>
+      <div class="toast" id="toast-9"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 10: NOVEDADES ======================== -->
+    <div class="screen" id="screen-10">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(1)"><span>←</span> Inicio</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="section-title">Novedades del agro</div>
+      <div class="section-subtitle">Actualidad del mundo de la agricultura</div>
+
+      <div class="news-card" onclick="showToast(10,'📰','Abriendo nota completa...')">
+        <span class="nc-tag">Trigo · Chile</span>
+        <div class="nc-title">Cae 12% la siembra de trigo en La Araucanía por alza en insumos</div>
+        <div class="nc-excerpt">El gremio de agricultores proyecta una caída en la superficie cultivada de la región que concentra el 42% de la producción nacional, presionado por el costo del petróleo y los fertilizantes.</div>
+        <div class="nc-meta"><span>Diario Financiero</span><span>4 jun 2026</span></div>
+      </div>
+
+      <div class="news-card" onclick="showToast(10,'📰','Abriendo nota completa...')">
+        <span class="nc-tag">Mercado mundial</span>
+        <div class="nc-title">USDA proyecta una próxima cosecha de trigo con buenos pronósticos</div>
+        <div class="nc-excerpt">El informe mensual de junio del Departamento de Agricultura de EE.UU. anticipa condiciones favorables para el ciclo 2026/27 a nivel global.</div>
+        <div class="nc-meta"><span>SNA</span><span>Junio 2026</span></div>
+      </div>
+
+      <div class="news-card" onclick="showToast(10,'📰','Abriendo nota completa...')">
+        <span class="nc-tag">Hídrico</span>
+        <div class="nc-title">El agua se consolida como el factor que define la competitividad del agro 2026</div>
+        <div class="nc-excerpt">La restricción hídrica deja de ser una variable climática circunstancial para convertirse en un factor estructural que condiciona inversiones y rendimientos en todo el país.</div>
+        <div class="nc-meta"><span>Mundo Agropecuario</span><span>Abril 2026</span></div>
+      </div>
+
+      <div class="news-card" onclick="showToast(10,'📰','Abriendo nota completa...')">
+        <span class="nc-tag">Eventos</span>
+        <div class="nc-title">World Agri-Tech Summit reúne innovación agrícola en São Paulo</div>
+        <div class="nc-excerpt">La cumbre de inversión y tecnología agtech para Sudamérica se realiza esta semana junto al Foro de Agricultura Regenerativa en Piracicaba, Brasil.</div>
+        <div class="nc-meta"><span>Diario Frutícola</span><span>23-25 jun 2026</span></div>
+      </div>
+
+      <div class="news-card" onclick="showToast(10,'📰','Abriendo nota completa...')">
+        <span class="nc-tag">Comité del Trigo</span>
+        <div class="nc-title">Productores y molineros profundizan el trabajo colaborativo en el Comité del Trigo</div>
+        <div class="nc-excerpt">El gremio propone avanzar hacia la modernización de normativas laborales y de permisos para fortalecer la cadena trigo-harina-pan.</div>
+        <div class="nc-meta"><span>SNA</span><span>Junio 2026</span></div>
+      </div>
+    </div>
+
+    <!-- ======================== SCREEN 11: PEDIDO NO PAGADO ======================== -->
+    <div class="screen" id="screen-11">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(7)"><span>←</span> Usuario</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="section-title" style="font-size:1.1rem;">Pedido no pagado</div>
+      <div class="section-subtitle">Pedido #TC-2026-0620</div>
+
+      <div class="report-header">
+        <div class="rh-icon">💳</div>
+        <div>
+          <div class="rh-title">Tricaps Verano · 240 kg</div>
+          <div class="rh-sub">Creado el 20 jun 2026</div>
+        </div>
+        <span class="badge" style="margin-left:auto;background:rgba(255,180,80,0.12);color:#ffb450;border-color:rgba(255,180,80,0.2)">⏳ Pendiente</span>
+      </div>
+
+      <div class="card">
+        <div class="info-row">
+          <span class="ir-label">Fecha del pedido</span>
+          <span class="ir-value">20 Jun 2026</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Cantidad</span>
+          <span class="ir-value">240 kg</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Hectáreas</span>
+          <span class="ir-value">120 ha</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Región</span>
+          <span class="ir-value">Maule</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Total a pagar</span>
+          <span class="ir-value highlight">$627.000 CLP</span>
+        </div>
+      </div>
+
+      <div class="card-sm" onclick="goToScreen(4)">
+        <div class="card-icon icon-green">📋</div>
+        <div class="info">
+          <div class="name">Ver informe del pedido</div>
+          <div class="desc">Informe Tricaps generado el 20-06-2026</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <button class="btn-primary" onclick="showToast(11,'💳','Redirigiendo a pago...')">Pagar ahora ›</button>
+      <div class="toast" id="toast-11"><span class="toast-icon"></span><span class="toast-text"></span></div>
+    </div>
+
+    <!-- ======================== SCREEN 12: PEDIDO ENVIADO ======================== -->
+    <div class="screen" id="screen-12">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(7)"><span>←</span> Usuario</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="section-title" style="font-size:1.1rem;">Pedido enviado</div>
+      <div class="section-subtitle">Pedido #TC-2026-0622</div>
+
+      <div class="report-header">
+        <div class="rh-icon">🚚</div>
+        <div>
+          <div class="rh-title">Tricaps Verano · 240 kg</div>
+          <div class="rh-sub">Enviado el 22 jun 2026</div>
+        </div>
+        <span class="badge" style="margin-left:auto">✓ En camino</span>
+      </div>
+
+      <div class="card">
+        <div class="info-row">
+          <span class="ir-label">Fecha de envío</span>
+          <span class="ir-value">22 Jun 2026</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Cantidad</span>
+          <span class="ir-value">240 kg</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Transportista</span>
+          <span class="ir-value">Transportes del Maule</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Destino</span>
+          <span class="ir-value">Región del Maule</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">Entrega estimada</span>
+          <span class="ir-value highlight">25 Jun 2026</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Seguimiento</div>
+        <div class="info-row">
+          <span class="ir-label">✓ Pedido confirmado</span>
+          <span class="ir-value" style="color:var(--green-bright)">20 Jun</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">✓ Preparado en bodega</span>
+          <span class="ir-value" style="color:var(--green-bright)">21 Jun</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">✓ Despachado</span>
+          <span class="ir-value" style="color:var(--green-bright)">22 Jun</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">○ Entregado</span>
+          <span class="ir-value" style="color:var(--text-muted)">Pendiente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== SCREEN 13: MI PERFIL ======================== -->
+    <div class="screen" id="screen-13">
+      <div class="top-header">
+        <div class="back-btn" onclick="goToScreen(7)"><span>←</span> Usuario</div>
+        <div class="logo-tag">TRICAPS</div>
+      </div>
+
+      <div class="user-hero" style="padding-top:4px;">
+        <div class="user-avatar-lg">JM</div>
+        <div class="user-name">Juan Martínez</div>
+        <div class="user-since">Cliente desde 2022</div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Datos personales</div>
+        <div class="info-row">
+          <span class="ir-label">👤 Nombre completo</span>
+          <span class="ir-value">Juan Martínez Soto</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">🪪 RUT</span>
+          <span class="ir-value">14.582.301-7</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">📧 Correo</span>
+          <span class="ir-value">juan.martinez@gmail.com</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">📱 Teléfono</span>
+          <span class="ir-value">+56 9 8123 4567</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Datos de la empresa</div>
+        <div class="info-row">
+          <span class="ir-label">🏢 Razón social</span>
+          <span class="ir-value">Agrícola Martínez Ltda.</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">🌾 Rubro</span>
+          <span class="ir-value">Cultivo de trigo</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">🗺 Región</span>
+          <span class="ir-value">Maule</span>
+        </div>
+        <div class="info-row">
+          <span class="ir-label">🏡 Hectáreas registradas</span>
+          <span class="ir-value highlight">120 ha</span>
+        </div>
+      </div>
+
+      <button class="btn-outline" onclick="showToast(13,'✏️','Edición de perfil próximamente')">Editar datos</button>
+    </div>
+
+    <!-- ======================== GLOBAL MODAL (reutilizable) ======================== -->
+    <div class="modal-overlay" id="globalModal" onclick="closeModalOnOverlay(event)">
+      <div class="modal-sheet" id="modalSheet">
+        <div class="modal-close" onclick="closeModal()">✕</div>
+        <div class="modal-handle"></div>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+  </div><!-- end phone-frame -->
+
+  <div class="dots" id="dots">
+    <div class="dot active" onclick="goToScreen(1)"></div>
+    <div class="dot" onclick="goToScreen(2)"></div>
+    <div class="dot" onclick="goToScreen(3)"></div>
+    <div class="dot" onclick="goToScreen(4)"></div>
+    <div class="dot" onclick="goToScreen(5)"></div>
+    <div class="dot" onclick="goToScreen(6)"></div>
+    <div class="dot" onclick="goToScreen(7)"></div>
+    <div class="dot" onclick="goToScreen(8)"></div>
+    <div class="dot" onclick="goToScreen(9)"></div>
+    <div class="dot" onclick="goToScreen(10)"></div>
+    <div class="dot" onclick="goToScreen(11)"></div>
+    <div class="dot" onclick="goToScreen(12)"></div>
+    <div class="dot" onclick="goToScreen(13)"></div>
+  </div>
+</div>
+
+<script>
+  let current = 1;
+  const total = 13;
+  const labels = [
+    'Inicio',
+    'Calcular compra',
+    'Resultado del cálculo',
+    'Informe Tricaps',
+    'Descarga del informe',
+    'Menú categorías',
+    'Perfil de usuario',
+    'Compras anteriores',
+    'Carrito',
+    'Novedades',
+    'Pedido no pagado',
+    'Pedido enviado',
+    'Mi perfil'
+  ];
+
+  function goToScreen(n) {
+    closeModal();
+    if (n === current) return;
+    document.getElementById('screen-' + current).classList.remove('active');
+    document.querySelectorAll('.dot')[current-1].classList.remove('active');
+    current = n;
+    document.getElementById('screen-' + current).classList.add('active');
+    document.querySelectorAll('.dot')[current-1].classList.add('active');
+    document.getElementById('screenLabel').innerHTML = '<span>' + current + '</span> / ' + total + ' — ' + labels[current-1];
+  }
+
+  function changeScreen(dir) {
+    let next = current + dir;
+    if (next < 1) next = total;
+    if (next > total) next = 1;
+    goToScreen(next);
+  }
+
+  let toastTimer = null;
+  function showToast(screenNum, icon, text) {
+    const toast = document.getElementById('toast-' + screenNum);
+    if (!toast) return;
+    toast.querySelector('.toast-icon').textContent = icon;
+    toast.querySelector('.toast-text').textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ===== MODAL SYSTEM ===== */
+  function openModal(html) {
+    document.getElementById('modalContent').innerHTML = html;
+    document.getElementById('globalModal').classList.add('show');
+  }
+  function closeModal() {
+    document.getElementById('globalModal').classList.remove('show');
+  }
+  function closeModalOnOverlay(e) {
+    if (e.target.id === 'globalModal') closeModal();
+  }
+
+  function openSupportModal() {
+    openModal(`
+      <div class="modal-icon-lg">🎧</div>
+      <div class="modal-title">Servicio al cliente</div>
+      <div class="modal-text">Estamos para ayudarte con tus pedidos, informes o cualquier duda sobre Tricaps.</div>
+      <div class="modal-row">
+        <span class="mr-icon">📞</span>
+        <div><div class="mr-label">Teléfono</div><div class="mr-value">+56 9 2918 3567</div></div>
+      </div>
+      <div class="modal-row">
+        <span class="mr-icon">📧</span>
+        <div><div class="mr-label">Correo</div><div class="mr-value">tricaps@clientes.cl</div></div>
+      </div>
+      <div class="modal-row">
+        <span class="mr-icon">📍</span>
+        <div><div class="mr-label">Oficina</div><div class="mr-value">República 180, Santiago</div></div>
+      </div>
+      <button class="btn-primary" onclick="closeModal()">Entendido</button>
+    `);
+  }
+
+  function openCouponsModal() {
+    openModal(`
+      <div class="modal-icon-lg">🎟</div>
+      <div class="modal-title">Tienes 2 cupones disponibles</div>
+      <div class="modal-text">Aplicá el siguiente código para validarlo en tu próxima compra:</div>
+      <div class="code-pill">🏷 REP180</div>
+      <div class="modal-text" style="margin-top:10px;">Válido por tiempo limitado en pedidos de Tricaps superiores a 50 kg.</div>
+      <button class="btn-primary" onclick="closeModal()">Listo</button>
+    `);
+  }
+
+  function openCommentsModal() {
+    openModal(`
+      <div class="modal-icon-lg">💬</div>
+      <div class="modal-title">No has realizado ningún comentario</div>
+      <div class="modal-text">Cuando dejes un comentario sobre alguno de tus pedidos, va a aparecer acá.</div>
+      <button class="btn-outline" onclick="closeModal()" style="margin-top:0;">Cerrar</button>
+    `);
+  }
+
+  /* ===== CART STATE ===== */
+  let cartHasItem = false;
+  function markFormGenerated() {
+    cartHasItem = true;
+  }
+  function refreshCartScreen() {
+    const empty = document.getElementById('cartEmptyState');
+    const filled = document.getElementById('cartFilledState');
+    const sub = document.getElementById('cartSubtitle');
+    if (cartHasItem) {
+      empty.style.display = 'none';
+      filled.style.display = 'block';
+      sub.textContent = 'Tenés 1 producto listo para confirmar';
+    } else {
+      empty.style.display = 'flex';
+      filled.style.display = 'none';
+      sub.textContent = 'Revisá tu pedido antes de continuar';
+    }
+  }
+  function emptyCart() {
+    cartHasItem = false;
+    refreshCartScreen();
+    showToast(9,'🧺','Carrito vaciado');
+  }
+  function addToCartAndGo() {
+    cartHasItem = true;
+    showToast(5,'🛒','Agregado al carrito: 240 kg Tricaps');
+    setTimeout(() => { goToScreen(9); }, 700);
+  }
+
+  // Patch goToScreen to refresh cart view whenever entering screen 9
+  const _origGoToScreen = goToScreen;
+  goToScreen = function(n) {
+    _origGoToScreen(n);
+    if (n === 9) refreshCartScreen();
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') changeScreen(1);
+    if (e.key === 'ArrowLeft') changeScreen(-1);
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
